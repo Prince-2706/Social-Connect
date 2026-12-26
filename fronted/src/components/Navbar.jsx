@@ -16,7 +16,7 @@ export default function Navbar({
     <>
       <header>
         <a className="brand" href="#top">
-          3WSocial<span>Connect</span>
+          Social<span>Connect</span>
         </a>
         <nav>
           <a href="#top">Home</a>

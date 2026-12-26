@@ -33,6 +33,7 @@ exports.list = async (req, res) => {
     res.status(500).json({ message: e.message });
   }
 };
+
 exports.create = async (req, res) => {
   try {
     const { text = "", image = "", poll } = req.body;
@@ -54,6 +55,7 @@ exports.create = async (req, res) => {
     res.status(400).json({ message: e.message });
   }
 };
+
 exports.vote = async (req, res) => {
   try {
     const post = await Post.findById(req.params.id);
@@ -69,6 +71,7 @@ exports.vote = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
 exports.like = async (req, res) => {
   try {
     const post = await Post.findById(req.params.id);
@@ -87,6 +90,7 @@ exports.like = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
 exports.comment = async (req, res) => {
   const post = await Post.findById(req.params.id);
   if (!post) return res.status(404).json({ message: "Post not found." });
@@ -96,6 +100,7 @@ exports.comment = async (req, res) => {
   await post.save();
   res.status(201).json(await populated(Post.findById(post._id)));
 };
+
 exports.follow = async (req, res) => {
   if (req.userId === req.params.id)
     return res.status(400).json({ message: "You cannot follow yourself." });
